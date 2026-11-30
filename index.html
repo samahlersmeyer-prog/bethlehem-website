@@ -521,6 +521,55 @@ footer a:hover{color:var(--gold-ink);text-decoration:underline}
   </div>
   <div class="seasonal" id="seasonal" data-from="2026-11-15" data-until="2026-12-24" hidden><div class="wrap"><strong>Advent &amp; Christmas at Bethlehem</strong><span>Midweek Advent services · Wednesdays in December at 6:30 pm</span><span>Christmas Eve · Thursday, Dec. 24 at 6:30 pm</span></div></div>
   <script>(function(){var b=document.getElementById("seasonal");if(!b)return;var t=new Date(),f=new Date(b.dataset.from+"T00:00:00"),u=new Date(b.dataset.until+"T23:59:59");if(t>=f&&t<=u)b.hidden=false;})();</script>
+  <script>
+  // Banner, announcements and food bank needs from the worship planner's Website tab (Firestore site/website, public read).
+  // If it can't load (offline, or not set up yet), the banner above and the rest of the page stay as they are.
+  (function () {
+    var URL = 'https://firestore.googleapis.com/v1/projects/bethlehem-worship/databases/(default)/documents/site/website';
+    var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Indiana/Indianapolis' }).format(new Date());
+    function fsPlain(v) {
+      if (!v) return null;
+      if ('stringValue' in v) return v.stringValue;
+      if ('arrayValue' in v) return (v.arrayValue.values || []).map(fsPlain);
+      if ('mapValue' in v) { var o = {}, f = v.mapValue.fields || {}; for (var k in f) o[k] = fsPlain(f[k]); return o; }
+      return null;
+    }
+    function str(v) { return typeof v === 'string' ? v.trim() : ''; }
+    function arr(v) { return Array.isArray(v) ? v : []; }
+    // Same rule as the planner (js/website.js): from/until optional and inclusive; until before from never shows
+    function isLive(x) { var f = str(x && x.from), u = str(x && x.until); if (f && u && u < f) return false; return (!f || f <= today) && (!u || today <= u); }
+    function el(tag, txt, cls) { var e = document.createElement(tag); if (txt) e.textContent = txt; if (cls) e.className = cls; return e; }
+    function render(w) {
+      var b = w.banner, box = document.getElementById('seasonal');
+      if (box) {
+        if (b && str(b.title) && isLive(b)) {
+          var wrap = box.querySelector('.wrap'); wrap.textContent = '';
+          wrap.appendChild(el('strong', str(b.title)));
+          arr(b.lines).map(str).filter(Boolean).forEach(function (l) { wrap.appendChild(el('span', l)); });
+          box.hidden = false;
+        } else box.hidden = true;
+      }
+      var anns = arr(w.announcements).filter(function (a) { return a && (str(a.title) || str(a.text)) && isLive(a); });
+      var list = document.getElementById('annList');
+      if (list && anns.length) {
+        anns.slice(0, 6).forEach(function (a) {
+          var n = el('div', null, 'notice');
+          if (str(a.title)) n.appendChild(el('h3', str(a.title)));
+          if (str(a.text)) n.appendChild(el('p', str(a.text)));
+          list.appendChild(n);
+        });
+        document.getElementById('announcements').hidden = false;
+      }
+      var needs = arr(w.foodBankNeeds).map(str).filter(Boolean), nl = document.getElementById('fbNeedsList');
+      if (nl && needs.length) { needs.slice(0, 12).forEach(function (t) { nl.appendChild(el('li', t)); }); document.getElementById('fbNeeds').hidden = false; }
+    }
+    function run() {
+      fetch(URL, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { if (d && d.fields) render(fsPlain({ mapValue: d })); }).catch(function () {});
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  })();
+  </script>
   <div class="next"><div class="wrap"><strong id="nextLabel">Next service</strong><span id="nextText">Saturday at 4:00 pm</span></div></div>
 
   <!-- This Sunday: filled from the worship planner (bethlehem-worship.web.app/public/this-sunday.json). Hidden if it can't load. -->
@@ -539,6 +588,12 @@ footer a:hover{color:var(--gold-ink);text-decoration:underline}
       </div>
     </div>
   </section>
+  <!-- Announcements: typed by the office in the worship planner's Website tab (Firestore site/website). Hidden when there are none. -->
+  <section id="announcements" class="announcements" hidden aria-labelledby="annHead"><div class="wrap">
+    <p class="eyebrow">Announcements</p><h2 id="annHead">This week at Bethlehem</h2>
+    <div class="notices" id="annList"></div>
+  </div></section>
+  <style>.announcements{padding-block:48px}.announcements h2{margin:6px 0 22px}.announcements .notices{margin-bottom:0}.announcements .notice p{white-space:pre-line}</style>
   <style>
     .this-sunday{background:var(--surface)}
     .ts-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:start}
@@ -722,7 +777,9 @@ header :focus-visible,.hero :focus-visible,.page-hero :focus-visible,.season-str
       }
 
       // This Sunday
-      var t = data.thisSunday; if (!t) return;
+      // The feed is rebuilt nightly, but that can run late; skip a Sunday that has already passed (e.g. Monday morning)
+      var list = [data.thisSunday].concat(data.upcoming || []).filter(function (x) { return x && x.date >= today; });
+      var t = list[0]; if (!t) return;
       var sun = d(t.date), sat = new Date(sun.getTime() - 864e5);
       var isSun = sun.getUTCDay() === 0;
       $('tsWhen').textContent = 'This weekend · ' + (isSun ? 'Sat ' + md(sat) + ' & Sun ' + md(sun) : md(sun));
@@ -732,7 +789,7 @@ header :focus-visible,.hero :focus-visible,.page-hero :focus-visible,.season-str
       if (t.readings) Object.keys(t.readings).filter(function (k) { return k !== 'Psalm'; }).forEach(function (k) { dl.appendChild(el('dt', k)); dl.appendChild(el('dd', t.readings[k])); });
       if (t.bulletinUrl) { var bb = $('tsBulletin'); bb.href = t.bulletinUrl; bb.hidden = false; }
       var nx = $('tsNext');
-      (data.upcoming || []).slice(0, 3).forEach(function (u) { var li = el('li'); li.appendChild(el('span', md(d(u.date)))); li.appendChild(document.createTextNode(u.name + (u.sermonTitle ? ' — “' + u.sermonTitle + '”' : ''))); nx.appendChild(li); });
+      list.slice(1, 4).forEach(function (u) { var li = el('li'); li.appendChild(el('span', md(d(u.date)))); li.appendChild(document.createTextNode(u.name + (u.sermonTitle ? ' — “' + u.sermonTitle + '”' : ''))); nx.appendChild(li); });
       if (nx.children.length) $('tsNextHead').hidden = false;
       $('this-sunday').hidden = false;
     }).catch(function () {});
@@ -873,6 +930,7 @@ header :focus-visible,.hero :focus-visible,.page-hero :focus-visible,.season-str
           <li>Volunteer on a weekday morning</li>
           <li><a href="https://wallet.subsplash.com/ui/embed/235RJV/" target="_blank" rel="noopener">Give online</a> and note "Food Bank"</li>
         </ul>
+        <div id="fbNeeds" hidden><h3 style="margin-top:26px">Current needs</h3><ul class="help-list" id="fbNeedsList" style="margin-top:12px"></ul></div>
       </div>
     </div>
   </section>

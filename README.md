@@ -7,6 +7,13 @@ Static website for Bethlehem Lutheran Church (LCMS), 3705 S. Anthony Blvd., Fort
 - `404.html` forwards old bethlehemlcms.org page addresses to the matching section.
 - The This Sunday box, order of service, calendars and new bulletins come from the worship planner feed
   (`bethlehem-worship.web.app/public/this-sunday.json`), refreshed nightly. If it is down, the calendars fall back to the weekly schedule.
+  A Sunday that has already passed is skipped, so Monday mornings show the coming Sunday even before the rebuild.
+- The seasonal banner, home-page announcements and food bank "Current needs" are typed by the office in the planner's
+  **Website** tab (Firestore `site/website`, public read) and show on the next page load. If that can't load, the
+  banner in `index.html` is shown instead.
+- Everything else (service times, staff, history, photos) is edited in `index.html`.
+- `tools/check-site-content.js` checks the planner-fed parts against fake data (see the comment at its top).
 - `LAUNCH.md` has the steps for pointing bethlehemlcms.org here.
 
-Hosted with GitHub Pages. Every change pushed to `main` goes live within a minute or two.
+Hosted on IONOS. Every change pushed to `main` is uploaded by the **Deploy Bethlehem Website to IONOS** workflow
+(GitHub Actions) and goes live in a couple of minutes. It can also be run by hand from the Actions tab.
