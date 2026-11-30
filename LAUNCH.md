@@ -33,3 +33,5 @@
 - **Bulletin:** Akasha pastes the Canva public view link into the weekend's **Website** card in the planner.
   It shows up on the site the next morning.
 - **The Messenger:** Akasha pastes its Canva link into the **Website** card on the first weekend of the month.
+- **Seasonal banner, announcements, food bank needs:** the planner's **Website** tab → Save to website.
+  Live on the next page load. Announcements come down by themselves after their "Show until" date.
