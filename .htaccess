@@ -1,0 +1,10 @@
+# Uploaded to IONOS by .github/workflows/deploy.yml
+ErrorDocument 404 /404.html
+
+# Send plain http:// and the bare domain to the secure https://www.blcfw.org (same page).
+# Only blcfw.org hostnames are touched.
+RewriteEngine On
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^blcfw\.org$ [NC]
+RewriteCond %{HTTP_HOST} ^(www\.)?blcfw\.org$ [NC]
+RewriteRule ^ https://www.blcfw.org%{REQUEST_URI} [R=301,L]
