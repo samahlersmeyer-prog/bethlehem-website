@@ -720,7 +720,33 @@ header :focus-visible,.hero :focus-visible,.page-hero :focus-visible,.season-str
     // Show the regular schedule right away, then upgrade it from the planner
     renderCalendars(sortItems(worship(today, 21).concat(weekly(today, 21))));
 
-    fetch(URL, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
+    // "Publish now" in the planner (Firestore site/bulletins, public read) is the answer for its date, ahead of the nightly feed
+    var PUB = 'https://firestore.googleapis.com/v1/projects/bethlehem-worship/databases/(default)/documents/site/bulletins';
+    var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    function getJSON(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+    function https(u) { try { var x = new window.URL(u); return x.protocol === 'https:' ? x.href : ''; } catch (e) { return ''; } }
+    function withPublished(data, doc) {
+      var vals = doc && doc.fields && doc.fields.items && doc.fields.items.arrayValue && doc.fields.items.arrayValue.values;
+      if (!vals || !vals.length) return data;
+      function s(f, k) { return f[k] && typeof f[k].stringValue === 'string' ? f[k].stringValue : ''; }
+      var pub = {}, items = [];
+      vals.forEach(function (v) {
+        var f = (v && v.mapValue && v.mapValue.fields) || {}, dt = s(f, 'date');
+        if (/^\d{4}-\d{2}-\d{2}$/.test(dt) && !pub[dt]) items.push(pub[dt] = { date: dt, name: s(f, 'name'), b: https(s(f, 'bulletinUrl')), m: https(s(f, 'messengerUrl')) });
+      });
+      data = data || {};
+      function others(list) { return (list || []).filter(function (x) { return !pub[x.date]; }); }
+      function newest(a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; }
+      data.bulletins = others(data.bulletins).concat(items.filter(function (p) { return p.b; })
+        .map(function (p) { return { date: p.date, name: p.name, url: p.b }; })).sort(newest);
+      data.messengers = others(data.messengers).concat(items.filter(function (p) { return p.m; })
+        .map(function (p) { return { date: p.date, month: MONTHS[+p.date.slice(5, 7) - 1] + ' ' + p.date.slice(0, 4), url: p.m }; })).sort(newest);
+      [data.thisSunday].concat(data.upcoming || []).forEach(function (t) { if (t && pub[t.date]) t.bulletinUrl = pub[t.date].b || null; });
+      return data;
+    }
+
+    Promise.all([getJSON(URL), getJSON(PUB)]).then(function (res) {
+      var data = withPublished(res[0], res[1]);
       if (!data) return;
 
       // Calendars: planner services + regular weekly items

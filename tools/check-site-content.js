@@ -9,11 +9,16 @@ const doc = { name: 'x', fields: {
 const feed = { thisSunday: { date: '2026-11-29', name: 'First Sunday in Advent', readings: { Gospel: 'Mark 11:1–10' } },
   upcoming: [{ date: '2026-12-06', name: 'Second Sunday in Advent', sermonTitle: 'War Is Over', readings: { 'First Reading': 'Isaiah 40:1–11', Epistle: '2 Peter 3:8–14', Gospel: 'Mark 1:1–8' } },
              { date: '2026-12-13', name: 'Third Sunday in Advent' }], calendar: [], bulletins: [], messengers: [] };
-async function page(b, mode, feedData, w = 1280) {
+// Publish now (site/bulletins): Advent 2 published with a Messenger, Advent 1 taken down, a javascript: link never becomes an href
+const pubDoc = { name: 'y', fields: { items: A([
+  M({ date: S('2026-12-06'), name: S('Second Sunday in Advent'), bulletinUrl: S('https://www.canva.com/design/DAx/view'), messengerUrl: S('https://example.org/messenger-dec.pdf') }),
+  M({ date: S('2026-11-29'), name: S('First Sunday in Advent'), bulletinUrl: S(''), messengerUrl: S('') }),
+  M({ date: S('2026-11-15'), name: S('Bad'), bulletinUrl: S('javascript:alert(1)'), messengerUrl: S('') }) ]) } };
+async function page(b, mode, feedData, w = 1280, pub = null) {
   const ctx = await b.newContext({ viewport: { width: w, height: 900 } });
   await ctx.addInitScript(() => { const T = new Date('2026-11-30T15:00:00Z').getTime(); const O = Date; globalThis.Date = class extends O { constructor(...a) { super(...(a.length ? a : [T])); } static now() { return T; } }; });
   const pg = await ctx.newPage(); const errs = []; pg.on('pageerror', (e) => errs.push(e.message));
-  await pg.route('**/firestore.googleapis.com/**', (r) => mode === 'ok' ? r.fulfill({ json: doc }) : mode === '403' ? r.fulfill({ status: 403, json: {} }) : mode === 'empty' ? r.fulfill({ json: { name: 'x', fields: { banner: { nullValue: null }, announcements: A([]), foodBankNeeds: A([]) } } }) : r.abort());
+  await pg.route('**/firestore.googleapis.com/**', (r) => /\/site\/bulletins/.test(r.request().url()) ? (pub ? r.fulfill({ json: pub }) : r.fulfill({ status: 404, json: {} })) : mode === 'ok' ? r.fulfill({ json: doc }) : mode === '403' ? r.fulfill({ status: 403, json: {} }) : mode === 'empty' ? r.fulfill({ json: { name: 'x', fields: { banner: { nullValue: null }, announcements: A([]), foodBankNeeds: A([]) } } }) : r.abort());
   await pg.route('**/this-sunday.json', (r) => r.fulfill({ json: feedData, headers: { 'access-control-allow-origin': '*' } }));
   await pg.goto('http://localhost:8766/'); await pg.waitForTimeout(800); return { pg, errs };
 }
@@ -47,5 +52,17 @@ async function page(b, mode, feedData, w = 1280) {
   ({ pg } = await page(b, 'ok', feed, 390));
   eq('phone width', await pg.evaluate(() => document.documentElement.scrollWidth), 390);
   await pg.locator('#announcements').screenshot({ path: require('os').tmpdir() + '/' + Math.random().toString(36).slice(2) + '.png' });
+  // Publish now
+  const feedB = Object.assign({}, feed, { bulletins: [{ date: '2026-11-29', name: 'First Sunday in Advent', url: 'https://old.example/advent1.pdf' }, { date: '2026-11-22', name: 'Last Sunday', url: 'https://old.example/last.pdf' }] });
+  ({ pg, errs } = await page(b, 'ok', feedB, 1280, pubDoc));
+  eq('pub: this week button', await pg.getAttribute('#tsBulletin', 'href'), 'https://www.canva.com/design/DAx/view');
+  eq('pub: button visible', await pg.isVisible('#tsBulletin'), true);
+  eq('pub: list newest first, Advent 1 taken down, bad link dropped', await pg.$$eval('#bulletinFeed a', (n) => n.map((x) => x.getAttribute('href'))), ['https://www.canva.com/design/DAx/view', 'https://old.example/last.pdf']);
+  eq('pub: messenger', await pg.$$eval('#messengerFeed a', (n) => n.map((x) => x.textContent)), ['December 2026Messenger']);
+  eq('pub: no javascript href anywhere', await pg.locator('a[href^="javascript"]').count(), 0);
+  eq('pub: errors', errs, []);
+  ({ pg, errs } = await page(b, 'ok', feedB, 1280, null));
+  eq('no pub doc: feed list unchanged', await pg.$$eval('#bulletinFeed a', (n) => n.map((x) => x.getAttribute('href'))), ['https://old.example/advent1.pdf', 'https://old.example/last.pdf']);
+  eq('no pub doc: no button', await pg.isVisible('#tsBulletin'), false);
   console.log(fail ? fail + ' FAILED' : 'all passed'); await b.close();
 })();
