@@ -948,17 +948,22 @@ header :focus-visible,.hero :focus-visible,.page-hero :focus-visible,.season-str
       <div class="territory">
         <p class="eyebrow">Who we serve</p>
         <h3 style="margin-top:8px">Our service area</h3>
-        <!-- Traced from the food bank's wall map (Pastor Ben, Dec 2026): yellow = our area, southwest = Faith Lutheran's. -->
-        <svg viewBox="0 0 320 336" role="img" aria-label="Map of the service area in southeast Fort Wayne around Bethlehem on Anthony Boulevard. It runs east to the railroad on the New Haven side. Neighbors to the southwest are served by Faith Lutheran.">
-          <path d="M24 50H93V12L266 100V232L280 320H172V232H94V118H24Z" fill="var(--season-soft)" stroke="var(--season)" stroke-width="2" stroke-dasharray="6 5" stroke-linejoin="round"/>
-          <line x1="40" y1="-15" x2="320" y2="128" stroke="var(--ink-2)" stroke-width="1.5" stroke-dasharray="2 3"/>
-          <text x="196" y="54" text-anchor="middle" font-size="11" font-family="IBM Plex Mono, monospace" fill="var(--ink-2)" transform="rotate(27 196 54)">RAILROAD</text>
-          <text x="306" y="230" text-anchor="middle" font-size="11" font-family="IBM Plex Mono, monospace" fill="var(--ink-2)" transform="rotate(90 306 230)">NEW HAVEN →</text>
-          <text x="86" y="176" text-anchor="middle" font-size="11" font-family="IBM Plex Mono, monospace" fill="var(--ink-2)" transform="rotate(-90 86 176)">ANTHONY BLVD</text>
-          <text x="90" y="284" text-anchor="middle" font-size="11" font-family="Public Sans, sans-serif" fill="var(--ink-2)">Faith Lutheran serves</text>
-          <text x="90" y="298" text-anchor="middle" font-size="11" font-family="Public Sans, sans-serif" fill="var(--ink-2)">this side</text>
-          <circle cx="96" cy="115" r="7" fill="var(--gold)"/>
-          <text x="108" y="111" font-size="11" font-family="Public Sans, sans-serif" fill="var(--ink)">Bethlehem</text>
+        <!-- Streets from the food bank's wall map (Pastor Ben, Dec 2026), placed with Census TIGER street data. -->
+        <svg viewBox="0 0 360 372" role="img" aria-label="Map of the service area in southeast Fort Wayne. North: Pontiac Street, then the railroad tracks east of Anthony Boulevard. East: Meyer Road, then Wayne Trace. South: Tillman Road. West: Hanna Street down to Rudisill Boulevard, Anthony Boulevard down to Paulding Road, then Hessen Cassel Road.">
+          <path d="M44 63H118V22L188 58L251 89L299 113L292 250L296 275L307 310L318 336L322 345L209 342V247H118V135H44Z" fill="var(--season-soft)" stroke="var(--season)" stroke-width="2" stroke-dasharray="6 5" stroke-linejoin="round"/>
+          <g font-size="10" font-family="IBM Plex Mono, monospace" fill="var(--ink-2)" text-anchor="middle">
+            <text x="81" y="56">PONTIAC ST</text>
+            <text x="36" y="99" transform="rotate(-90 36 99)">HANNA ST</text>
+            <text x="78" y="149" font-size="9">RUDISILL BLVD</text>
+            <text x="110" y="191" transform="rotate(-90 110 191)">ANTHONY BLVD</text>
+            <text x="157" y="262">PAULDING RD</text>
+            <text x="201" y="302" font-size="9" transform="rotate(-90 201 302)">HESSEN CASSEL RD</text>
+            <text x="265" y="360">TILLMAN RD</text>
+            <text x="308" y="180" transform="rotate(90 308 180)">MEYER RD</text>
+            <text x="317" y="292" transform="rotate(72 317 292)">WAYNE TRACE</text>
+          </g>
+          <circle cx="119" cy="125" r="7" fill="var(--gold)"/>
+          <text x="131" y="121" font-size="11" font-family="Public Sans, sans-serif" fill="var(--ink)">Bethlehem</text>
         </svg>
         <p>If you live in this part of southeast Fort Wayne, come during open hours. Not sure if you're in the area? Call the office at <a href="tel:+12607443228">(260) 744-3228</a>.</p>
         <ul class="help-list">
