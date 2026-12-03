@@ -189,6 +189,7 @@ section + section{border-top:1px solid var(--line)}
 .expect{display:grid;gap:22px}
 .expect div{display:grid;gap:4px}
 .expect h3{font-size:1.25rem}
+.live-frame{aspect-ratio:16/9;margin-top:14px;border-radius:var(--radius);overflow:hidden;background:#000}.live-frame iframe{display:block;width:100%;height:100%;border:0}
 .expect p{color:var(--ink-2)}
 .address-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:grid;gap:14px}
 .card-photo{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
@@ -491,7 +492,7 @@ footer a:hover{color:var(--gold-ink);text-decoration:underline}
         <p class="lede">Bethlehem is a catalyst for Gospel transformation in southeast Fort Wayne, where all people experience Christ's love, grow in faith, and restore hope together. You are welcome here.</p>
         <div class="hero-actions">
           <a class="btn btn-gold" href="#visit">Plan your first visit</a>
-          <a class="btn btn-ghost" href="https://www.facebook.com/bethlehemfortwayne" target="_blank" rel="noopener"><span class="live-dot" aria-hidden="true"></span>Watch live Sundays at 9</a>
+          <a class="btn btn-ghost" id="heroLive" href="https://www.facebook.com/bethlehemfortwayne" target="_blank" rel="noopener"><span class="live-dot" aria-hidden="true"></span>Watch live Sundays at 9</a>
         </div>
       </div>
     </div>
@@ -753,6 +754,9 @@ header :focus-visible,.hero :focus-visible,.page-hero :focus-visible,.season-str
       if (data.calendar && data.calendar.length) {
         // Times for planner services that were locked before a time was entered (date → time)
         var TIMES = { '2026-11-24': '6:30 pm' };
+        // YouTube channel ID (starts with UC). Set it and the Sunday 9:00 service plays on the Visit page while it is live.
+        var YT_CHANNEL = '';
+        if (YT_CHANNEL) { $('liveLink').href = 'https://www.youtube.com/channel/' + YT_CHANNEL + '/streams'; $('liveLink').textContent = 'YouTube channel'; $('heroLive').href = '#live'; $('heroLive').removeAttribute('target'); }
         var svc = data.calendar.filter(function (c) { return c.date >= today; }).map(function (c) {
           if (!c.time && TIMES[c.date]) c.time = TIMES[c.date];
           var w = d(c.date).getUTCDay(), regular = (w === 6 && c.time === '4:00 pm') || (w === 0 && c.time === '9:00 am');
@@ -772,8 +776,11 @@ header :focus-visible,.hero :focus-visible,.page-hero :focus-visible,.season-str
           var when = days === 0 ? 'Today' : days === 1 ? 'Tomorrow' : days < 7 ? DOWL[d(nx0.date).getUTCDay()] : DOWL[d(nx0.date).getUTCDay()] + ', ' + md(d(nx0.date));
           var sunday = nx0.worship && d(nx0.date).getUTCDay() === 0;
           $('nextLabel').textContent = live ? 'Happening now' : 'Next service';
-          $('nextText').textContent = live ? 'Worship is underway. Join us or watch on Facebook.'
+          var stream = live && sunday && YT_CHANNEL;
+          if (stream) { $('liveVideo').src = 'https://www.youtube.com/embed/videoseries?list=UU' + YT_CHANNEL.slice(2); $('liveFrame').hidden = false; } // the channel's uploads, newest (the live stream) first
+          $('nextText').textContent = stream ? 'Worship is underway. Join us or watch it live here. ' : live ? 'Worship is underway. Join us or watch on Facebook.'
             : when + (nx0.time ? ' at ' + nx0.time : '') + (nx0.worship ? '' : ' · ' + nx0.name) + (sunday ? ' · also streamed live' : '');
+          if (stream) { var wl = el('a', 'Watch now'); wl.href = '#live'; $('nextText').appendChild(wl); }
         }
         var last = svc.length ? svc[svc.length - 1].date : today;
         var span = Math.min(56, Math.round((d(last) - d(today)) / 864e5));
@@ -888,7 +895,8 @@ header :focus-visible,.hero :focus-visible,.page-hero :focus-visible,.season-str
               <span><b>Fax</b> · (260) 744-3229</span>
             </div>
           </div>
-          <div><h3>Can't make it in person?</h3><p>Every Sunday at 9:00 am the service streams on our <a href="https://www.facebook.com/bethlehemfortwayne" target="_blank" rel="noopener">Facebook page</a>. Follow along with this week&rsquo;s bulletin on our <a href="#news">News page</a>.</p></div>
+          <div id="live"><h3>Can't make it in person?</h3><p>Every Sunday at 9:00 am the service streams on our <a id="liveLink" href="https://www.facebook.com/bethlehemfortwayne" target="_blank" rel="noopener">Facebook page</a>. Follow along with this week&rsquo;s bulletin on our <a href="#news">News page</a>.</p>
+            <div class="live-frame" id="liveFrame" hidden><iframe id="liveVideo" title="Sunday worship, live from Bethlehem" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div>
           <div><h3>Questions about what we believe?</h3><p>Read <a href="#beliefs">what we believe</a>, then let Pastor Ben talk it through with you over coffee. Email him at <a href="mailto:pastorben@bethlehemlcms.com">pastorben@bethlehemlcms.com</a> or call the church office to set up a time.</p></div>
         </div>
       </div>
