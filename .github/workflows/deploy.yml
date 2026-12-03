@@ -27,7 +27,7 @@ jobs:
           mkdir -p site
           cp index.html 404.html robots.txt .htaccess site/
           cp favicon.svg apple-touch-icon.png site/
-          cp -r images media site/
+          cp -r images media files site/
 
       - name: Install SFTP client
         run: |

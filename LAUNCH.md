@@ -1,37 +1,31 @@
-# Launch checklist: putting the site on blcfw.org (GitHub Pages)
+# Running blcfw.org
 
-## Before the switch
-- [ ] Ben signs off on the content (staff list, times, photos, family line, history and charter member list).
-- [ ] Luke downloads every file from the old site's `editoruploads/files/` (BULLETINS and MESSENGER folders).
-      Those links stop working when the domain moves. Put them in a `files/` folder in this repo and update the links,
-      or put them in a shared Google Drive folder.
-- [ ] Luke exports the current DNS records from IONOS (screenshot is fine). **Keep every MX, TXT (SPF/DKIM) and
-      mail-related record exactly as it is, so church email keeps working.**
-- [ ] Church email is moving to blcfw.org later; until then the site keeps the current addresses.
+The site is live at **https://www.blcfw.org** on IONOS Web Hosting. Luke manages the IONOS account.
 
-## The switch (about 15 minutes, then up to a few hours for DNS)
-1. In this repo: **Settings → Pages → Custom domain** → `www.blcfw.org` → Save.
-   GitHub adds a `CNAME` file. (Don't add it earlier, or the github.io preview link starts redirecting to the old site.)
-2. In IONOS DNS for `blcfw.org`, change only the website records:
-   - `www` → **CNAME** `samahlersmeyer-prog.github.io`
-   - `@` (bare domain) → **A** records: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - Delete any other A/AAAA records on `@` and `www` that point at IONOS hosting.
-   - Leave MX and TXT records alone.
-3. Back in **Settings → Pages**, wait for the DNS check to pass, then turn on **Enforce HTTPS**.
+## How changes go live
+- Push to `main` on GitHub. The **Deploy Bethlehem Website to IONOS** workflow (`.github/workflows/deploy.yml`)
+  uploads `index.html`, `404.html`, `robots.txt`, `.htaccess`, the icons, `images/`, `media/` and `files/` over SFTP
+  to `/public/bethlehem-live/`. It takes under a minute. It can also be run by hand from the Actions tab.
+- The SFTP login and host key are repository secrets (`SFTP_HOST`, `SFTP_USERNAME`, `SFTP_PASSWORD`,
+  `SFTP_KNOWN_HOSTS`). If IONOS changes the server key, run **Check IONOS SSH Host Key** and update `SFTP_KNOWN_HOSTS`.
+- The upload never deletes anything on IONOS. A file removed from the repo stays on the server until removed there.
+- `.htaccess` sends `http://` and the bare `blcfw.org` to `https://www.blcfw.org`.
 
-## After the switch
-- [ ] Open `blcfw.org` and `www.blcfw.org`.
-- [ ] Send a test email to the church addresses to confirm email still arrives.
-- [ ] In the worship planner's Firebase project, add `www.blcfw.org` under Authentication → Authorized domains
-      only if the planner is ever opened from that domain (not needed for the public feed).
-- [ ] Cancel IONOS **website hosting** only after a week of the new site running. Keep the **domain** registration and
-      email (or move them deliberately later).
+## Old site (bethlehemlcms.org)
+- [x] Old bulletins and Messengers copied into `files/` (BULLETINS and MESSENGER), linked from the News page.
+- [x] Old `.cfm` page addresses forward to the matching section through `404.html`.
+- [ ] Church email still uses @bethlehemlcms.com. Before cancelling anything on the old domain, move email
+      (or keep the domain's MX, TXT/SPF/DKIM records exactly as they are) and send a test message.
+
+## Livestream
+- Set `YT_CHANNEL` in `index.html` to the church's YouTube channel ID (starts with `UC`). During the Sunday 9:00
+  service the Visit page then plays the stream. Left empty, the site points to Facebook.
 
 ## Weekly upkeep (no code)
 - **This Sunday, order of service and calendar** update themselves every night from the worship planner.
   The order of service appears once Pastor Ben marks the weekend final.
 - **Bulletin:** Akasha pastes the Canva public view link into the weekend's **Website** card in the planner.
-  It shows up on the site the next morning.
+  It shows up on the site the next morning, or right away with **Publish now**.
 - **The Messenger:** Akasha pastes its Canva link into the **Website** card on the first weekend of the month.
 - **Seasonal banner, announcements, food bank needs:** the planner's **Website** tab → Save to website.
   Live on the next page load. Announcements come down by themselves after their "Show until" date.
