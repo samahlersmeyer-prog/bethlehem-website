@@ -345,6 +345,8 @@ section[id]{scroll-margin-top:96px}
 .help-list{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
 .help-list li{padding-left:22px;position:relative}
 .help-list li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--gold)}
+.fb-lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:36px}
+@media (max-width:560px){.fb-lists{grid-template-columns:1fr}}
 .bring-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px;max-width:440px}
 .bring-list li{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:4px}
 .bring-list svg{flex:none;width:34px;height:34px;padding:6px;border-radius:50%;background:var(--gold-soft);fill:none;stroke:var(--gold-ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -941,18 +943,32 @@ header :focus-visible,.hero :focus-visible,.page-hero :focus-visible,.season-str
         <div class="hours" aria-label="Food bank hours">
           <span>Tue 10:00–11:30 am</span><span>Wed 10:00–11:30 am</span><span>Thu 10:00–11:30 am</span>
         </div>
-        <h3 style="margin-top:26px">Looking for assistance?</h3>
-        <p style="margin-top:4px">Here's what we'll need from you:</p>
-        <ul class="bring-list">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.6 1.7-2.3 3-2.3s2.4.7 3 2.3M15 10h3M15 14h3"/></svg><span>A valid ID</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6 8 6M6 9.5V19h12V9.5M10 19v-5h4v5"/></svg><span>Proof of residence, such as a rent receipt or utility bill</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg><span>Birthdates for everyone in your household</span></li>
-        </ul>
         <div class="stats">
           <div class="stat"><div class="n">350–500</div><div class="l">people served each month</div></div>
           <div class="stat"><div class="n">5,000+</div><div class="l">meals provided monthly</div></div>
           <div class="stat"><div class="n">2,000+ lb</div><div class="l">of food from Community Harvest monthly</div></div>
           <div class="stat"><div class="n">170–200</div><div class="l">volunteer hours a month</div></div>
+        </div>
+        <div class="fb-lists">
+          <div>
+            <h3>Looking for assistance?</h3>
+            <p style="margin-top:4px">Here's what we'll need from you:</p>
+            <ul class="bring-list">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.6 1.7-2.3 3-2.3s2.4.7 3 2.3M15 10h3M15 14h3"/></svg><span>A valid ID</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6 8 6M6 9.5V19h12V9.5M10 19v-5h4v5"/></svg><span>Proof of residence, such as a rent receipt or utility bill</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg><span>Birthdates for everyone in your household</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Looking to help?</h3>
+            <p style="margin-top:4px">Here's how:</p>
+            <ul class="bring-list">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-4 9 4v9l-9 4-9-4zM3 8l9 4 9-4M12 12v9"/></svg><span>Donate non-perishable food at any service</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3 3 0 0 1 0 5.6M18 14.5c1.8.8 3 2.9 3 5.5"/></svg><span>Volunteer on a weekday morning</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span><a href="https://wallet.subsplash.com/ui/embed/235RJV/" target="_blank" rel="noopener">Give online</a> and note "Food Bank"</span></li>
+            </ul>
+            <div id="fbNeeds" hidden><h3 style="margin-top:26px">Current needs</h3><ul class="help-list" id="fbNeedsList" style="margin-top:12px"></ul></div>
+          </div>
         </div>
       </div>
       <div class="territory">
@@ -988,12 +1004,6 @@ b.addEventListener("click",function(){m.textContent="Finding you…";navigator.g
 if(px>0&&px<360&&py>0&&py<372){y.setAttribute("transform","translate("+px.toFixed(1)+" "+py.toFixed(1)+")");y.setAttribute("display","inline")}else y.setAttribute("display","none");
 m.textContent=inside(x,t)?"Your phone is in our service area right now. We serve people who live in the area, so this counts only if you're at home. It's also approximate, so please call the office at (260) 744-3228 to confirm your address before you come. Open Tuesday to Thursday, 10:00 to 11:30 am.":"Your phone looks to be outside our area right now. We go by your home address, not where you are, and this check is approximate, so please call the office at (260) 744-3228 to confirm. If you're outside our area, we'll help you find the right food bank."},
 function(){m.textContent="We couldn't get your location. Call the office at (260) 744-3228 and we'll check your address."},{enableHighAccuracy:true,timeout:15000,maximumAge:300000})})})();</script>
-        <ul class="help-list">
-          <li>Donate non-perishable food at any service</li>
-          <li>Volunteer on a weekday morning</li>
-          <li><a href="https://wallet.subsplash.com/ui/embed/235RJV/" target="_blank" rel="noopener">Give online</a> and note "Food Bank"</li>
-        </ul>
-        <div id="fbNeeds" hidden><h3 style="margin-top:26px">Current needs</h3><ul class="help-list" id="fbNeedsList" style="margin-top:12px"></ul></div>
       </div>
     </div>
   </section>
