@@ -7,3 +7,8 @@ This repo ships skills in `.claude/skills/` (brainstorming executing-plans hallm
 - **hallmark** — any new page, section or redesign (`hallmark audit` scores without editing). Prefer it over frontend-design.
 - **match-and-fix** — rebuild a screen to match a screenshot or URL and keep fixing until the match score passes ("make it look like this").
 
+## Model routing
+The main session runs on Sonnet (`.claude/settings.json`). Hand work to the subagents in `.claude/agents/`:
+- Searching, reading, lookups → **scout** (Haiku)
+- Building and fixing → **builder** (Sonnet)
+- Design, mystery bugs, auth/payments/security → **architect** (Opus) first, then **builder**
