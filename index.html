@@ -769,6 +769,8 @@ header :focus-visible,.hero :focus-visible,.page-hero :focus-visible,.season-str
         var YT_CHANNEL = '';
         if (YT_CHANNEL) { $('liveLink').href = 'https://www.youtube.com/channel/' + YT_CHANNEL + '/streams'; $('liveLink').textContent = 'YouTube channel'; $('heroLive').href = '#live'; $('heroLive').removeAttribute('target'); }
         var svc = data.calendar.filter(function (c) { return c.date >= today; }).map(function (c) {
+          // Church events from the shared Google Calendar; repeating ones (weekly) stay on the News page
+          if (c.event) return { date: c.date, time: c.time, name: c.name, weekly: c.weekly, event: true };
           if (!c.time && TIMES[c.date]) c.time = TIMES[c.date];
           var w = d(c.date).getUTCDay(), regular = (w === 6 && c.time === '4:00 pm') || (w === 0 && c.time === '9:00 am');
           // Ordinary Sundays read "Worship with Communion"; feasts and special services show their name
@@ -780,7 +782,7 @@ header :focus-visible,.hero :focus-visible,.page-hero :focus-visible,.season-str
         var p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Indiana/Indianapolis', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
         var part = function (k) { return +p.filter(function (x) { return x.type === k; })[0].value; };
         var nowM = part('hour') * 60 + part('minute');
-        var nx0 = svc.filter(function (c) { return c.date > today || !c.time || mins(c.time) + 60 > nowM; })[0];
+        var nx0 = svc.filter(function (c) { return !c.event && (c.date > today || !c.time || mins(c.time) + 60 > nowM); })[0];
         if (nx0) {
           var live = nx0.time && nx0.date === today && mins(nx0.time) <= nowM;
           var days = Math.round((d(nx0.date) - d(today)) / 864e5);
@@ -795,7 +797,9 @@ header :focus-visible,.hero :focus-visible,.page-hero :focus-visible,.season-str
         }
         var last = svc.length ? svc[svc.length - 1].date : today;
         var span = Math.min(56, Math.round((d(last) - d(today)) / 864e5));
-        renderCalendars(sortItems(svc.concat(weekly(today, span))));
+        // Built-in weekly items step aside once the same event is on the Google Calendar
+        var onCal = {}; svc.forEach(function (c) { if (c.event) onCal[c.name.toLowerCase()] = 1; });
+        renderCalendars(sortItems(svc.concat(weekly(today, span).filter(function (w) { return !onCal[w.name.toLowerCase()]; }))));
       }
 
       // Bulletins from the planner, newest first; the older list stays below
