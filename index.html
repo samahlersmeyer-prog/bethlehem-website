@@ -493,7 +493,7 @@ footer a:hover{color:var(--gold-ink);text-decoration:underline}
 <main id="main">
   <div data-view="home">
   <div class="hero" id="top">
-    <div class="hero-bg" aria-hidden="true"><picture><source media="(max-width:760px)" srcset="images/hero-poster-mobile.jpg"><img src="images/hero-poster.jpg" alt="" fetchpriority="high"></picture><video id="heroVideo" muted loop playsinline preload="none"></video></div><button class="hero-pause" id="heroPause" type="button" aria-label="Pause background video" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg></button><script>/* Hero drone montage: right file for the screen, starts right away; stays a still for reduced motion or data saver */(function(){var v=document.getElementById("heroVideo"),b=document.getElementById("heroPause");if(!v)return;var mm=function(q){return window.matchMedia&&matchMedia(q).matches};var c=navigator.connection||{};if(mm("(prefers-reduced-motion: reduce)")||c.saveData||/(^|-)2g$/.test(c.effectiveType||""))return;var phone=mm("(max-width:760px)");v.poster=phone?"images/hero-poster-mobile.jpg":"images/hero-poster.jpg";var file=phone?"media/hero-mobile.mp4":"media/hero-1080.mp4";var P='<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>',Y='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11a.8.8 0 0 0 1.2.7l9-5.5a.8.8 0 0 0 0-1.4l-9-5.5A.8.8 0 0 0 4 2.5z"/></svg>';var set=function(){var p=v.paused;b.innerHTML=p?Y:P;b.setAttribute("aria-label",p?"Play background video":"Pause background video")};v.addEventListener("playing",function(){b.hidden=false;set();v.parentNode.classList.add("is-playing")});v.addEventListener("pause",set);b.addEventListener("click",function(){if(!v.src){v.src=file;}if(v.paused){v.play()}else{v.pause()}});if(phone){b.hidden=false;set();}else{v.src=file;v.preload="auto";var go=v.play();if(go&&go.catch)go.catch(function(){});}})();</script>
+    <div class="hero-bg" aria-hidden="true"><picture><source media="(max-width:760px)" srcset="images/hero-poster-mobile.webp"><img src="images/hero-poster.webp" alt="" fetchpriority="high"></picture><video id="heroVideo" muted loop playsinline preload="none"></video></div><button class="hero-pause" id="heroPause" type="button" aria-label="Pause background video" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg></button><script>/* Hero drone montage: right file for the screen, starts right away; stays a still for reduced motion or data saver */(function(){var v=document.getElementById("heroVideo"),b=document.getElementById("heroPause");if(!v)return;var mm=function(q){return window.matchMedia&&matchMedia(q).matches};var c=navigator.connection||{};if(mm("(prefers-reduced-motion: reduce)")||c.saveData||/(^|-)2g$/.test(c.effectiveType||""))return;var phone=mm("(max-width:760px)");v.poster=phone?"images/hero-poster-mobile.webp":"images/hero-poster.webp";var file=phone?"media/hero-mobile.mp4":"media/hero-1080.mp4";var P='<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>',Y='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11a.8.8 0 0 0 1.2.7l9-5.5a.8.8 0 0 0 0-1.4l-9-5.5A.8.8 0 0 0 4 2.5z"/></svg>';var set=function(){var p=v.paused;b.innerHTML=p?Y:P;b.setAttribute("aria-label",p?"Play background video":"Pause background video")};v.addEventListener("playing",function(){b.hidden=false;set();v.parentNode.classList.add("is-playing")});v.addEventListener("pause",set);b.addEventListener("click",function(){if(!v.src){v.src=file;}if(v.paused){v.play()}else{v.pause()}});if(phone){b.hidden=false;set();}else{v.src=file;v.preload="auto";var go=v.play();if(go&&go.catch)go.catch(function(){});}})();</script>
     <div class="wrap">
       <div class="hero-copy">
         <p class="eyebrow">Lutheran Church–Missouri Synod · Anthony Boulevard since 1926</p>
@@ -846,7 +846,7 @@ header :focus-visible,.hero :focus-visible,.page-hero :focus-visible,.season-str
   })();
   </script>
 
-  <div class="wrap" style="padding-top:48px"><figure class="wide-photo"><img src="images/bethlehem-s-sanctuary-wooden-pews-26fb35a9.jpg" width="1400" height="777" loading="lazy" alt="Bethlehem's sanctuary: wooden pews and a center aisle leading to the altar beneath a stained-glass window and a carved timber ceiling"><blockquote class="photo-verse"><p>&ldquo;Let us go to the house of the Lord!&rdquo;</p><cite>Psalm 122:1</cite></blockquote></figure></div>
+  <div class="wrap" style="padding-top:48px"><figure class="wide-photo"><img src="images/bethlehem-s-sanctuary-wooden-pews-26fb35a9.webp" width="1400" height="777" loading="lazy" alt="Bethlehem's sanctuary: wooden pews and a center aisle leading to the altar beneath a stained-glass window and a carved timber ceiling"><blockquote class="photo-verse"><p>&ldquo;Let us go to the house of the Lord!&rdquo;</p><cite>Psalm 122:1</cite></blockquote></figure></div>
   <section class="doors" aria-label="Find your way"><div class="wrap doors-grid">
     <a class="door" href="#church-life"><span class="eyebrow">Get involved</span><b>Church life</b><span>Bible study, groups, music and missions</span></a>
     <a class="door" href="#food-bank"><span class="eyebrow">Tue–Thu</span><b>Food bank</b><span>Hours, current needs and how to help</span></a>
@@ -874,7 +874,7 @@ header :focus-visible,.hero :focus-visible,.page-hero :focus-visible,.season-str
   </div>
 
   <div data-view="visit" id="visit" hidden>
-    <div class="page-hero has-photo" style="--photo:url(images/page-header-f07bb57d.jpg)"><div class="wrap">
+    <div class="page-hero has-photo" style="--photo:url(images/page-header-f07bb57d.webp)"><div class="wrap">
       <p class="eyebrow">Plan your visit</p>
       <h1>You are welcome here</h1>
       <p class="lede">Saturday 4:00 pm and Sunday 9:00 am on Anthony Boulevard.</p>
@@ -886,7 +886,7 @@ header :focus-visible,.hero :focus-visible,.page-hero :focus-visible,.season-str
         <h2>What a Sunday morning looks like</h2>
         <p class="lede">Most first-time guests come to the 9:00 service. Here is the morning from start to finish, so nothing catches you off guard.</p>
       </div>
-      <figure class="wide-photo"><img src="images/bethlehem-s-sanctuary-wooden-pews-26fb35a9.jpg" width="1400" height="777" loading="lazy" alt="Bethlehem's sanctuary: wooden pews and a center aisle leading to the altar beneath a stained-glass window and a carved timber ceiling"><blockquote class="photo-verse"><p>&ldquo;Let us go to the house of the Lord!&rdquo;</p><cite>Psalm 122:1</cite></blockquote></figure>
+      <figure class="wide-photo"><img src="images/bethlehem-s-sanctuary-wooden-pews-26fb35a9.webp" width="1400" height="777" loading="lazy" alt="Bethlehem's sanctuary: wooden pews and a center aisle leading to the altar beneath a stained-glass window and a carved timber ceiling"><blockquote class="photo-verse"><p>&ldquo;Let us go to the house of the Lord!&rdquo;</p><cite>Psalm 122:1</cite></blockquote></figure>
       <div class="split">
         <div class="visit-main"><ol class="timeline">
           <li><span class="t">9:00 am · Sanctuary</span><h3>Divine Service</h3><p>Our worship centers on God's gifts in His Word and Sacraments. Jesus meets us with forgiveness, life and salvation, and we respond with prayer, praise and thanksgiving. Expect hymns led by our 1966 pipe organ, Scripture, a sermon and the Lord's Supper, in about an hour. We love kids in worship, but we also have a nursery that ushers can help you find.</p></li>
@@ -896,7 +896,7 @@ header :focus-visible,.hero :focus-visible,.page-hero :focus-visible,.season-str
           <div class="communion" id="communion"><h3>Communion at Bethlehem</h3><p>At Bethlehem, we believe that in Holy Communion Jesus truly comes to us with His body and blood, given in, with, and under the bread and wine for the forgiveness of sins and the strengthening of faith. This meal is one of God&rsquo;s gifts to His people, bringing us Christ&rsquo;s grace and drawing us together in unity.</p><p>As the Small Catechism teaches, those who receive this gift are called to examine themselves: recognizing their sin, trusting in Jesus for forgiveness, believing that Christ is truly present in this meal, and desiring to live in faith and love.</p><p>Because we believe Communion expresses a shared confession of faith, Bethlehem practices communion in fellowship with the teachings of the Lutheran Church&mdash;Missouri Synod. If you are not communing today or would like to learn more, you are warmly invited to come forward for a blessing by crossing your arms over your chest, or speak with our pastor after the service.</p></div></div>
         <div class="expect">
           <div class="address-card">
-            <img class="card-photo" src="images/the-carved-stone-entrance-and-4df353ee.jpg" width="900" height="675" loading="lazy" alt="The carved stone entrance and wooden doors at the base of the bell tower, with the 1939 cornerstone beside them">
+            <img class="card-photo" src="images/the-carved-stone-entrance-and-4df353ee.webp" width="900" height="675" loading="lazy" alt="The carved stone entrance and wooden doors at the base of the bell tower, with the 1939 cornerstone beside them">
             <p class="eyebrow">Find us</p>
             <p class="addr">3705 S. Anthony Blvd.<br>Fort Wayne, IN 46806</p>
             <div class="row">
@@ -944,7 +944,7 @@ header :focus-visible,.hero :focus-visible,.page-hero :focus-visible,.season-str
 
   <div data-view="food-bank" id="food-bank" hidden>
   <section class="foodbank">
-    <div class="fb-bg" aria-hidden="true"><img src="images/background-744b2412.jpg" alt=""></div>
+    <div class="fb-bg" aria-hidden="true"><img src="images/background-744b2412.webp" width="1500" height="1125" loading="lazy" decoding="async" alt=""></div>
     <div class="wrap fb-grid">
       <div>
         <p class="eyebrow">Food Bank · Serving since 1980</p>
@@ -1020,7 +1020,7 @@ function(){m.textContent="We couldn't get your location. Call the office at (260
   </div>
 
   <div data-view="about" id="about" hidden>
-    <div class="page-hero has-photo" style="--photo:url(images/aerial-view-of-bethlehem-s-662b105a.jpg)"><div class="wrap">
+    <div class="page-hero has-photo" style="--photo:url(images/aerial-view-of-bethlehem-s-662b105a.webp)"><div class="wrap">
       <p class="eyebrow">About · Southeast Fort Wayne</p>
       <h1>A light on Anthony Boulevard for a hundred years.</h1>
       <p class="lede">Who we are, what we are about and how we got here.</p>
@@ -1028,7 +1028,7 @@ function(){m.textContent="We couldn't get your location. Call the office at (260
   <section id="about-us">
     <div class="wrap">
       <div class="pastor">
-        <img class="portrait-img" src="images/pastor-ben-ahlersmeyer-with-his-debe5fde.jpg" alt="Pastor Ben Ahlersmeyer with his wife, Melissa, and their two sons beside the Easter lilies in Bethlehem's chancel" width="880" height="1097" loading="lazy">
+        <img class="portrait-img" src="images/pastor-ben-ahlersmeyer-with-his-debe5fde.webp" alt="Pastor Ben Ahlersmeyer with his wife, Melissa, and their two sons beside the Easter lilies in Bethlehem's chancel" width="880" height="1097" loading="lazy">
         <div>
           <p class="eyebrow">A word from our pastor</p>
           <blockquote>"If you have questions about the church, what we believe, or how it fits in a changing world, reach out. I'd love to grab a drink and talk it over."</blockquote>
@@ -1047,7 +1047,7 @@ function(){m.textContent="We couldn't get your location. Call the office at (260
   </section>
   <section id="mission">
     <div class="mission-band">
-      <div class="mission-bg" aria-hidden="true"><img src="images/background-900dbca3.jpg" alt=""></div>
+      <div class="mission-bg" aria-hidden="true"><img src="images/background-900dbca3.webp" width="1100" height="1467" loading="lazy" decoding="async" alt=""></div>
       <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Mission, vision &amp; values</p>
@@ -1083,7 +1083,7 @@ function(){m.textContent="We couldn't get your location. Call the office at (260
         <h2>A hundred years on the south side</h2>
         <p class="lede">Bethlehem began in 1925 as a branch school in a portable chapel on Alexander Street. A year later, 107 charter members signed our constitution, and in 2026 we celebrate 100 years. Tap a year to explore.</p>
       </div>
-      <figure class="then-now"><img src="images/an-old-black-and-white-8e8e7178.jpg" width="760" height="803" loading="lazy" alt="An old black-and-white snapshot of the bell tower held up in front of the church today"><figcaption>Then and now. The old sign listed Sunday services at 8:00, 9:30 and 11:00.</figcaption></figure>
+      <figure class="then-now"><img src="images/an-old-black-and-white-8e8e7178.webp" width="760" height="803" loading="lazy" alt="An old black-and-white snapshot of the bell tower held up in front of the church today"><figcaption>Then and now. The old sign listed Sunday services at 8:00, 9:30 and 11:00.</figcaption></figure>
       </div>
       <div class="tl" id="timeline">
         <div class="tl-rail-wrap">
@@ -1129,7 +1129,7 @@ function(){m.textContent="We couldn't get your location. Call the office at (260
 
 
   <div data-view="our-story" hidden>
-    <div class="page-hero has-photo story-photo" style="--photo:url(images/background-8992a9ca.jpg)"><div class="wrap">
+    <div class="page-hero has-photo story-photo" style="--photo:url(images/background-8992a9ca.webp)"><div class="wrap">
       <p class="eyebrow">Our story · 1926–2026</p>
       <h1>Throughout all generations</h1>
       <p class="lede">“Lord, You have been our dwelling place throughout all generations.” Psalm 90:1. The story of Bethlehem Lutheran Church and School, compiled and edited by Donna Volmerding for our centennial.</p>
@@ -1303,7 +1303,7 @@ function(){m.textContent="We couldn't get your location. Call the office at (260
     </div>
   </div>
   <div data-view="church-life" hidden>
-    <div class="page-hero has-photo" style="--photo:url(images/page-header-f07bb57d.jpg)"><div class="wrap">
+    <div class="page-hero has-photo" style="--photo:url(images/page-header-f07bb57d.webp)"><div class="wrap">
       <p class="eyebrow">Church life</p>
       <h1>Grow in faith and serve together</h1>
       <p class="lede">Bible study, care, music and missions at Bethlehem. Every group is open to members and guests alike.</p>
@@ -1427,7 +1427,7 @@ function(){m.textContent="We couldn't get your location. Call the office at (260
   </div>
 
   <div data-view="news" hidden>
-    <div class="page-hero has-photo" style="--photo:url(images/page-header-7fac5072.jpg)"><div class="wrap">
+    <div class="page-hero has-photo" style="--photo:url(images/page-header-7fac5072.webp)"><div class="wrap">
       <p class="eyebrow">News</p>
       <h1>Bulletins, newsletter &amp; calendar</h1>
       <p class="lede">Follow along with Sunday's bulletin, read The Messenger each month, and see what's coming up at Bethlehem.</p>
